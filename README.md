@@ -1,26 +1,40 @@
 [![Claude Dispatch · macOS 菜单栏任务台](.github/cover.png)](https://ink110.github.io/ink110/#claude-dispatch)
 
-**[查看三种会话状态 ↗](https://ink110.github.io/ink110/#claude-dispatch)**　·　[下载 macOS 版](https://github.com/ink110/claude-dispatch/releases/latest)　·　[English](README.en.md)　·　[Ink 的全部作品](https://ink110.github.io/ink110/)
+<p align="center">
+  <strong><a href="https://github.com/ink110/claude-dispatch/releases/latest">下载 macOS 版 ↗</a></strong>　·　
+  <a href="#安装">快速安装</a>　·　
+  <a href="https://ink110.github.io/ink110/#claude-dispatch">查看三种状态</a>　·　
+  <a href="README.en.md">English</a>　·　
+  <a href="https://ink110.github.io/ink110/">全部作品</a>
+</p>
 
 # Claude Dispatch
 
-同时跑几个 Claude Code 会话时，在 Mac 菜单栏看谁正等着你。权限请求、追问和计划可以直接在浮层中处理。
+**Claude Code 的 macOS 菜单栏任务台：一眼看清多会话进度，浮层直批权限、回答提问和确认计划。**
 
-**v1.1.7**　把鼠标停在菜单栏图标上，或用 VoiceOver 读取摘要。待确认、等待输入、可能卡住和运行中各有计数，任务名和路径不会出现在摘要里。
+同时跑多个 Claude Code 会话时，告别漏看确认、反复翻终端窗口。纯本地运行、无遥测；不依赖 Claude 账号，DeepSeek 等第三方 provider 同样可用。
 
-纯本地运行，不联网、无遥测；不依赖 Claude 账号，用 DeepSeek 等第三方 provider 同样可用。
+`v1.1.7` · `macOS 14+` · `Swift + AppKit 零依赖` · `纯本地无遥测` · `支持 VoiceOver 摘要`
 
 ![Claude 权限确认卡](docs/request-card.png)
 
-## 解决什么问题
+## 解决什么痛点
 
-同时跑多个 Claude Code 任务时，最常见的三个坑：
+| 常见场景 | Claude Dispatch 怎么解决 |
+| --- | --- |
+| 任务卡在权限确认，没看见白等 | 常驻状态条红点计数 + 浮层中文摘要直批 |
+| Claude 反问问题，得翻找终端窗口 | 浮层直接选/填答案，或一键精准切回对应终端标签页 |
+| 不知道现在几个任务在跑、谁可能卡住 | 状态面板按「等你处理 / 等待输入 / 可能卡住 / 运行中 / 已完成」分组 |
 
-1. 某个任务卡在权限确认，你没看见，时间白等。
-2. Claude 反问你一个问题，你要重新找到那个终端窗口。
-3. 想知道「现在到底有几个任务在跑、哪个在等我」。
+## 快速安装（30 秒上手）
 
-Claude Dispatch 用一条常驻状态条 + 一块状态面板 + 三类确认浮层解决这三件事。第一次使用，先看下面的「界面一览」，3 分钟就能知道它会在什么时候出现、每种状态是什么意思。
+1. 到 [Releases](https://github.com/ink110/claude-dispatch/releases/latest) 下载最新 `ClaudeDispatch-<版本号>.zip`（如 `ClaudeDispatch-1.1.7.zip`），解压拖入「应用程序」。
+2. **首次打开请右键 →「打开」**（应用未公证；如仍被拦截可到「系统设置 → 隐私与安全性」点「仍要打开」，或执行 `xattr -dr com.apple.quarantine /Applications/ClaudeDispatch.app`）。
+3. 跟随首次引导自动启用 hooks，重启正在运行的 Claude Code 会话即可生效。
+
+*(源码构建：`git clone https://github.com/ink110/claude-dispatch.git && cd claude-dispatch && ./scripts/install.sh`，需 Xcode Command Line Tools。完整校验与卸载步骤见下方「[安装](#安装)」。)*
+
+> **v1.1.7 摘要隐私保护**：悬停菜单栏图标或使用 VoiceOver 读取时，仅播报各状态计数，不会暴露任务名与路径。
 
 ## 界面一览
 
@@ -103,7 +117,7 @@ Claude Dispatch 用一条常驻状态条 + 一块状态面板 + 三类确认浮�
 - Apple Silicon 或 Intel（通用二进制）
 - 已安装并可使用 [Claude Code](https://claude.com/claude-code)
 
-> v1.1.0 的应用界面为中文。
+> 应用界面为中文。
 
 ## 安装
 
