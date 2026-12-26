@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.7 — 2026-12-26
+
+- Hover over the menu bar item or use VoiceOver to hear task counts for approvals, input, possible stalls and running tasks. A fallback data source is announced separately. No task names or paths appear in the summary.
+
 ## 1.1.6 — 2026-10-27
 
 ### Fixed

@@ -40,9 +40,6 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
 
     func refresh() {
         guard let button = statusItem.button else { return }
-        button.toolTip = agents.isDegraded
-            ? "Claude Dispatch · 数据降级（正在用会话注册表兜底）"
-            : "Claude Dispatch · 观测所有 Claude Code 会话"
         let tasks = TaskBuilder.tasks(
             agentItems: agents.items,
             store: store,
@@ -51,6 +48,16 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         // 只有真实的 hook 请求才算「等你处理」；终端里自己在等输入的不弹红点。
         let pending = tasks.filter(\.pending).count
         let busy = tasks.filter { $0.state == .running }.count
+
+        let summary = MenuSummary.text(
+            pending: pending,
+            waiting: tasks.filter { $0.state == .waitingInput }.count,
+            stale: tasks.filter { $0.state == .stale }.count,
+            running: busy,
+            degraded: agents.isDegraded
+        )
+        button.toolTip = summary
+        button.setAccessibilityLabel(summary)
 
         if pending > 0 {
             // 只有「等你处理」用红色；其余状态保持模板图标 + 数字，符合菜单栏的克制用色。

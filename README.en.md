@@ -1,6 +1,10 @@
+[![Claude Dispatch · macOS menu bar task console](.github/cover.png)](https://github.com/ink110/claude-dispatch/releases/latest)
+
 # Claude Dispatch
 
-English · [中文](README.md)
+English · [中文](README.md) · [Download for macOS](https://github.com/ink110/claude-dispatch/releases/latest)
+
+Hover over the menu bar icon or use VoiceOver to check how many tasks need approval or input, may be stalled, or are running. The summary leaves out project names and paths.
 
 A macOS menu bar task console for Claude Code: watch several sessions at once, get notified when a task needs you, and approve or answer right from a floating panel — no jumping back to the terminal.
 
@@ -105,7 +109,7 @@ The first launch installs the Claude Code hooks and checks their health. When it
 
 ### Download (recommended)
 
-1. Download the latest `ClaudeDispatch-<version>.zip` (for example `ClaudeDispatch-1.1.6.zip`) from [Releases](https://github.com/ink110/claude-dispatch/releases/latest).
+1. Download the latest `ClaudeDispatch-<version>.zip` (for example `ClaudeDispatch-1.1.7.zip`) from [Releases](https://github.com/ink110/claude-dispatch/releases/latest).
 2. Unzip and drag `ClaudeDispatch.app` into Applications.
 3. **Right-click → Open the first time.** The app is not notarized by Apple, so a double-click is blocked by Gatekeeper.
 
@@ -120,7 +124,7 @@ The first launch installs the Claude Code hooks and checks their health. When it
 Verify the download with the SHA-256 file published alongside the release:
 
 ```bash
-shasum -a 256 -c ClaudeDispatch-1.1.6.zip.sha256
+shasum -a 256 -c ClaudeDispatch-1.1.7.zip.sha256
 ```
 
 ### Build from source

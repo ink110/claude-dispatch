@@ -1,8 +1,12 @@
+[![Claude Dispatch · macOS 菜单栏任务台](.github/cover.png)](https://ink110.github.io/ink110/#claude-dispatch)
+
+**[查看三种会话状态 ↗](https://ink110.github.io/ink110/#claude-dispatch)**　·　[下载 macOS 版](https://github.com/ink110/claude-dispatch/releases/latest)　·　[English](README.en.md)　·　[Ink 的全部作品](https://ink110.github.io/ink110/)
+
 # Claude Dispatch
 
-[English](README.en.md) · 中文
+同时跑几个 Claude Code 会话时，在 Mac 菜单栏看谁正等着你。权限请求、追问和计划可以直接在浮层中处理。
 
-macOS 菜单栏上的 Claude Code 任务调度台：同时盯住多个会话，在任务需要你确认时主动提醒，并让你直接在浮层里批复，不用切回终端。
+**v1.1.7**　把鼠标停在菜单栏图标上，或用 VoiceOver 读取摘要。待确认、等待输入、可能卡住和运行中各有计数，任务名和路径不会出现在摘要里。
 
 纯本地运行，不联网、无遥测；不依赖 Claude 账号，用 DeepSeek 等第三方 provider 同样可用。
 
@@ -105,7 +109,7 @@ Claude Dispatch 用一条常驻状态条 + 一块状态面板 + 三类确认浮�
 
 ### 下载安装（推荐）
 
-1. 到 [Releases](https://github.com/ink110/claude-dispatch/releases/latest) 下载最新的 `ClaudeDispatch-<版本号>.zip`（例如 `ClaudeDispatch-1.1.6.zip`）。
+1. 到 [Releases](https://github.com/ink110/claude-dispatch/releases/latest) 下载最新的 `ClaudeDispatch-<版本号>.zip`（例如 `ClaudeDispatch-1.1.7.zip`）。
 2. 解压，把 `ClaudeDispatch.app` 拖进「应用程序」。
 3. **首次打开必须右键 →「打开」**。应用没有 Apple 开发者签名，双击会被 Gatekeeper 拦下。
 
@@ -120,7 +124,7 @@ Claude Dispatch 用一条常驻状态条 + 一块状态面板 + 三类确认浮�
 也可以校验下载包的 SHA-256（Release 页面会同时提供 `.sha256`）：
 
 ```bash
-shasum -a 256 -c ClaudeDispatch-1.1.6.zip.sha256
+shasum -a 256 -c ClaudeDispatch-1.1.7.zip.sha256
 ```
 
 ### 从源码构建
